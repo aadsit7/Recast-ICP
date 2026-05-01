@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Workspace · ICP & Sales Motion</title>
+<style>
+  :root {
+    --r-blue: #0000CC;
+    --r-blue-dark: #000099;
+    --r-cyan: #00BFFF;
+    --r-ink: #1A1A2E;
+    --r-ink-2: #4A4A5A;
+    --r-ink-3: #71717A;
+    --r-muted-blue: #AABBEE;
+    --r-light-gray: #F0F0F6;
+    --r-row-tint: #FAFAFE;
+    --r-quote-bg: #F6F8FF;
+    --r-divider: #DDDDEE;
+    --r-border: #E5E5E8;
+    --r-bg: #FFFFFF;
+    --r-bg-subtle: #F7F7F8;
+    --r-bg-hover: #F3F3F5;
+    --r-red: #B91C1C;
+    --r-red-bg: #FEF2F2;
+    --r-red-border: #FCA5A5;
+    --r-amber: #B45309;
+    --r-amber-bg: #FEF7E6;
+    --r-amber-border: #FDE68A;
+    --r-green: #15803D;
+    --r-green-bg: #F0FDF4;
+    --r-green-border: #86EFAC;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--r-bg);
+    color: var(--r-ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Header bar — Recast brand, but tight ===== */
+  .header {
+    background: var(--r-blue);
+    color: #FFFFFF;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .header .mark {
+    width: 26px;
+    height: 26px;
+    background: #FFFFFF;
+    border-radius: 5px;
+    color: var(--r-blue);
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .header .logo {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .header .logo .suffix {
+    font-weight: 400;
+    color: var(--r-cyan);
+    margin-left: 3px;
+    font-size: 12px;
+  }
+  .header .pipe {
+    width: 1px;
+    height: 18px;
+    background: rgba(255,255,255,0.25);
+  }
+  .header .product {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .header .right {
+    margin-left: auto;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    color: var(--r-muted-blue);
+    font-size: 11px;
+  }
+  .header .meta {
+    padding: 2px 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    font-size: 11px;
+    color: #FFFFFF;
+  }
+
+  /* ===== Tab row ===== */
+  .tabs {
+    border-bottom: 1px solid var(--r-divider);
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    background: var(--r-bg);
+    overflow-x: auto;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    border: none;
+    background: transparent;
+    padding: 10px 14px 9px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--r-ink-2);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .tab:hover { color: var(--r-ink); background: var(--r-bg-hover); }
+  .tab.is-active {
+    color: var(--r-blue);
+    border-bottom-color: var(--r-cyan);
+    font-weight: 600;
+  }
+
+  /* ===== Page wrapper ===== */
+  .page {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 22px 32px 80px;
+  }
+
+  /* ===== Doc title ===== */
+  .doc-h1 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 6px 0 4px;
+    letter-spacing: -0.01em;
+    color: var(--r-ink);
+  }
+  .doc-subtitle {
+    color: var(--r-ink-3);
+    font-size: 13.5px;
+    margin: 0 0 18px;
+  }
+
+  /* ===== Panels ===== */
+  .panel { display: none; }
+  .panel.is-active { display: block; }
+
+  h2.section {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 24px 0 8px;
+    color: var(--r-ink);
+    letter-spacing: -0.005em;
+  }
+  h3.subsection {
+    font-size: 11px;
+    font-weight: 600;
+    margin: 18px 0 8px;
+    color: var(--r-ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  p { margin: 0 0 10px; color: var(--r-ink-2); }
+  p.lead { color: var(--r-ink); font-size: 14px; }
+
+  /* ===== Callouts ===== */
+  .callout {
+    background: var(--r-quote-bg);
+    border: 1px solid var(--r-divider);
+    border-left: 3px solid var(--r-cyan);
+    padding: 12px 14px;
+    margin: 12px 0 18px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--r-ink);
+  }
+  .callout.warn {
+    background: var(--r-amber-bg);
+    border-color: var(--r-amber-border);
+    border-left-color: var(--r-amber);
+  }
+  .callout.warn .label {
+    color: var(--r-amber);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 10.5px;
+    margin-right: 6px;
+  }
+  .callout .label {
+    color: var(--r-blue);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 10.5px;
+    margin-right: 6px;
+  }
+
+  /* ===== Tables ===== */
+  table.t {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 6px 0 16px;
+    border: 1px solid var(--r-divider);
+  }
+  table.t thead th {
+    background: var(--r-light-gray);
+    color: var(--r-ink);
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--r-divider);
+  }
+  table.t tbody td {
+    padding: 9px 10px;
+    vertical-align: top;
+    color: var(--r-ink-2);
+    border-bottom: 1px solid var(--r-divider);
+    line-height: 1.5;
+  }
+  table.t tbody tr:last-child td { border-bottom: none; }
+  table.t tbody tr.row-highlight td {
+    background: var(--r-quote-bg);
+  }
+  table.t tbody tr.row-highlight td:first-child {
+    border-left: 2px solid var(--r-cyan);
+  }
+  table.t tbody tr:hover td:not(.no-hover) {
+    background: var(--r-bg-hover);
+  }
+  table.t tbody tr.row-highlight:hover td {
+    background: var(--r-quote-bg);
+  }
+  table.t .strong { color: var(--r-ink); font-weight: 600; }
+  table.t .blue { color: var(--r-blue); font-weight: 600; }
+  table.t .mono {
+    font-family: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+    font-size: 12px;
+  }
+
+  /* ===== Tags ===== */
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .tag-bad { color: var(--r-red); border-color: var(--r-red-border); background: var(--r-red-bg); }
+  .tag-warn { color: var(--r-amber); border-color: var(--r-amber-border); background: var(--r-amber-bg); }
+  .tag-good { color: var(--r-green); border-color: var(--r-green-border); background: var(--r-green-bg); }
+  .tag-neutral { color: var(--r-ink-2); border-color: var(--r-divider); background: var(--r-bg-subtle); }
+  .tag-blue { color: var(--r-blue); border-color: var(--r-muted-blue); background: var(--r-quote-bg); }
+
+  /* ===== Two/three-column blocks ===== */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 10px 0 18px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin: 10px 0 18px;
+  }
+  .card {
+    border: 1px solid var(--r-divider);
+    padding: 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.55;
+    background: var(--r-bg);
+  }
+  .card .card-title {
+    font-weight: 600;
+    color: var(--r-ink);
+    font-size: 13px;
+    margin: 0 0 6px;
+  }
+  .card.blue-accent {
+    border-left: 3px solid var(--r-cyan);
+  }
+  .card .card-body { color: var(--r-ink-2); }
+
+  /* ===== Customer evidence card ===== */
+  .evidence {
+    border: 1px solid var(--r-divider);
+    border-radius: 4px;
+    margin: 12px 0;
+    padding: 14px;
+    background: var(--r-bg);
+  }
+  .evidence-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .evidence-name {
+    font-weight: 700;
+    color: var(--r-ink);
+    font-size: 14px;
+  }
+  .evidence-meta {
+    font-size: 12px;
+    color: var(--r-ink-3);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 4px 14px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    margin-top: 6px;
+  }
+  .evidence-grid dt {
+    color: var(--r-ink-3);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 10.5px;
+    padding-top: 3px;
+  }
+  .evidence-grid dd {
+    margin: 0;
+    color: var(--r-ink-2);
+  }
+  .evidence-grid dd strong { color: var(--r-ink); }
+
+  /* ===== Discovery question rows ===== */
+  .qa-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--r-divider);
+    padding: 9px 0;
+  }
+  .qa-row:last-child { border-bottom: 1px solid var(--r-divider); }
+  .qa-row .q {
+    font-style: italic;
+    color: var(--r-ink);
+    padding-right: 14px;
+  }
+  .qa-row .why {
+    color: var(--r-ink-2);
+    font-size: 12.5px;
+    padding-left: 14px;
+    border-left: 1px solid var(--r-divider);
+  }
+
+  /* ===== Filter / control row ===== */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 14px;
+    flex-wrap: wrap;
+  }
+  .controls-label {
+    font-size: 11px;
+    color: var(--r-ink-3);
+    margin-right: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--r-divider);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .seg button {
+    border: none;
+    background: var(--r-bg);
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--r-ink-2);
+    cursor: pointer;
+    border-right: 1px solid var(--r-divider);
+    font-weight: 500;
+  }
+  .seg button:last-child { border-right: none; }
+  .seg button.is-active {
+    background: var(--r-blue);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  .seg button:hover:not(.is-active) { background: var(--r-bg-hover); color: var(--r-ink); }
+
+  /* ===== Sales cycle stage list ===== */
+  .stage-list {
+    border: 1px solid var(--r-divider);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .stage {
+    border-bottom: 1px solid var(--r-divider);
+    background: var(--r-bg);
+  }
+  .stage:last-child { border-bottom: none; }
+  .stage-row {
+    display: grid;
+    grid-template-columns: 32px 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .stage-row:hover { background: var(--r-bg-hover); }
+  .stage.is-open .stage-row { background: var(--r-light-gray); }
+  .stage-num {
+    font-size: 11px;
+    color: var(--r-ink-3);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    text-align: right;
+  }
+  .stage-name {
+    font-weight: 600;
+    color: var(--r-ink);
+    font-size: 13.5px;
+  }
+  .stage-duration {
+    font-size: 12px;
+    color: var(--r-ink-3);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .stage-toggle {
+    color: var(--r-ink-3);
+    font-size: 14px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    width: 16px;
+    text-align: center;
+  }
+  .stage-detail {
+    display: none;
+    padding: 4px 14px 14px 46px;
+    background: var(--r-bg);
+    border-top: 1px solid var(--r-divider);
+  }
+  .stage.is-open .stage-detail { display: block; }
+  .stage-detail .row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 12.5px;
+    border-bottom: 1px dashed var(--r-divider);
+  }
+  .stage-detail .row:last-child { border-bottom: none; }
+  .stage-detail .row .key {
+    color: var(--r-ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding-top: 2px;
+  }
+  .stage-detail .row .val {
+    color: var(--r-ink-2);
+    line-height: 1.55;
+  }
+
+  /* ===== Inline elements ===== */
+  em.muted { color: var(--r-ink-3); font-style: normal; font-size: 12px; }
+  .num { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: var(--r-ink); }
+
+  /* ===== Footer ===== */
+  .footer {
+    border-top: 1px solid var(--r-divider);
+    padding: 11px 24px;
+    font-size: 11.5px;
+    color: var(--r-ink-3);
+    display: flex;
+    justify-content: space-between;
+    background: var(--r-bg-subtle);
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 800px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .qa-row { grid-template-columns: 1fr; }
+    .qa-row .why { border-left: none; padding-left: 0; padding-top: 6px; }
+    .header .right { display: none; }
+    .stage-row { grid-template-columns: 28px 1fr auto; }
+    .stage-toggle { display: none; }
+    .evidence-grid { grid-template-columns: 1fr; gap: 1px 0; }
+    .evidence-grid dt { padding-top: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<div class="header">
+  <div class="mark">Re</div>
+  <div class="logo">Recast<span class="suffix">Software</span></div>
+  <div class="pipe"></div>
+  <div class="product">Application Workspace · ICP &amp; Sales Motion</div>
+  <div class="right">
+    <span class="meta">Internal</span>
+    <span>Updated 2026-Q2</span>
+  </div>
+</div>
+
+<!-- ===== Tabs ===== -->
+<nav class="tabs" role="tablist">
+  <button class="tab is-active" data-panel="overview">Overview</button>
+  <button class="tab" data-panel="evidence">Pipeline evidence</button>
+  <button class="tab" data-panel="tier">Tier matrix</button>
+  <button class="tab" data-panel="qualifying">Qualifying signals</button>
+  <button class="tab" data-panel="buyers">Buyer roles</button>
+  <button class="tab" data-panel="motion">Sales motion</button>
+  <button class="tab" data-panel="cycle">Sales cycle</button>
+  <button class="tab" data-panel="budget">Budget authority</button>
+  <button class="tab" data-panel="verticals">Verticals</button>
+</nav>
+
+<div class="page">
+
+<!-- ============ OVERVIEW ============ -->
+<section class="panel is-active" id="panel-overview">
+  <h1 class="doc-h1">Application Workspace — ICP &amp; Sales Motion</h1>
+  <p class="doc-subtitle">Internal reference for AEs, SDRs, and sales leadership. Grounded in active Recast pipeline data and partner-verified target-account criteria.</p>
+
+  <h2 class="section">TL;DR</h2>
+  <p class="lead">Sweet spot is <strong>2,500–10,000 employees</strong> running multi-platform endpoint management with a single Director-level owner. This is confirmed in active deals (Greenshield ~2,000, ANICO ~4,000) and is the published target band agreed with Nerdio for joint roundtable prospecting.</p>
+
+  <div class="grid-3">
+    <div class="card blue-accent">
+      <div class="card-title">Sweet spot</div>
+      <div class="card-body">2,500–10,000 employees. 60–120 day cycles. ACV observed in pipeline: <span class="num">$100K–$120K</span> for direct mid-market deals. Single Director owns endpoint management end-to-end.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Strategic upside</div>
+      <div class="card-body">10,000–50,000 employee enterprises &amp; MSP/SI partners. Real value but harder. Requires partner anchor (Insight: $600K Premier; Microsoft: $1.6M OEM). 6–12+ month cycles.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Avoid</div>
+      <div class="card-body">SMBs under 1,000 employees — refer to MSP partners running AW. Cold-prospecting global enterprise (50K+) without a relationship anchor — cycle math doesn't work.</div>
+    </div>
+  </div>
+
+  <h2 class="section">How to use this document</h2>
+  <ul style="font-size: 13px; color: var(--r-ink-2); padding-left: 20px; margin: 8px 0 18px;">
+    <li><strong style="color:var(--r-ink);">Pipeline evidence</strong> — actual Recast deals showing what the sweet spot looks like in practice. Use as reference for deal-shape comparison.</li>
+    <li><strong style="color:var(--r-ink);">Tier matrix</strong> — five-tier segmentation by employee count with fit, motion, and ACV.</li>
+    <li><strong style="color:var(--r-ink);">Qualifying signals</strong> — green/red flags grounded in actual deal indicators.</li>
+    <li><strong style="color:var(--r-ink);">Buyer roles</strong> — actual titles observed across active Recast pipeline. Use to identify who you're calling.</li>
+    <li><strong style="color:var(--r-ink);">Sales motion</strong> — cycle, ACV, and prospecting difficulty per tier.</li>
+    <li><strong style="color:var(--r-ink);">Sales cycle</strong> — stage-by-stage by tier. Toggle between tiers.</li>
+    <li><strong style="color:var(--r-ink);">Budget authority</strong> — typical approval thresholds + discovery questions to find real authority.</li>
+    <li><strong style="color:var(--r-ink);">Verticals</strong> — high-fit industries with named Recast customer references.</li>
+  </ul>
+
+  <h2 class="section">Data confidence</h2>
+  <table class="t">
+    <thead>
+      <tr><th style="width:34%;">Data point</th><th style="width:14%;">Confidence</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="strong">Sweet spot band (2,500–10,000)</td>
+        <td><span class="tag tag-good">Verified</span></td>
+        <td>Confirmed target band in Nerdio joint GTM agreement (April 2026); active deals fall within or near the band</td>
+      </tr>
+      <tr>
+        <td class="strong">Active mid-market ACVs ($100K–$120K)</td>
+        <td><span class="tag tag-good">Verified</span></td>
+        <td>Greenshield (~$110K), ANICO ($120K) per pipeline records</td>
+      </tr>
+      <tr>
+        <td class="strong">Buyer titles observed</td>
+        <td><span class="tag tag-good">Verified</span></td>
+        <td>Pulled from named contacts in active opportunity records</td>
+      </tr>
+      <tr>
+        <td class="strong">Stage structure (7 canonical stages)</td>
+        <td><span class="tag tag-good">High</span></td>
+        <td>Standard B2B SaaS sales process; aligns with active Recast deal flow (Discovery → Demo → POC → ARB/TPRM → Close)</td>
+      </tr>
+      <tr>
+        <td class="strong">Stage timing per tier</td>
+        <td><span class="tag tag-warn">Medium</span></td>
+        <td>Reasoned from category benchmarks + observed timing in active deals; validate against full CRM history</td>
+      </tr>
+      <tr>
+        <td class="strong">Enterprise ACV ($150K–$500K)</td>
+        <td><span class="tag tag-warn">Medium</span></td>
+        <td>Inferred from Insight $600K Premier partnership and category benchmarks; small sample of direct enterprise deals</td>
+      </tr>
+      <tr>
+        <td class="strong">Budget approval thresholds</td>
+        <td><span class="tag tag-warn">Medium</span></td>
+        <td>Publicly available approval matrix templates; validate per account during discovery</td>
+      </tr>
+      <tr>
+        <td class="strong">Win rate by vertical</td>
+        <td><span class="tag tag-bad">Not in document</span></td>
+        <td>Requires CRM analysis — closed-won by industry not yet validated</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ PIPELINE EVIDENCE ============ -->
+<section class="panel" id="panel-evidence">
+  <h1 class="doc-h1">Pipeline evidence</h1>
+  <p class="doc-subtitle">Active Application Workspace deals from the Recast pipeline. Use these as reference for deal shape, buyer composition, and what the sweet spot looks like in practice.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters</span>The patterns below are <strong>actual</strong> deal characteristics, not industry averages. Every name, employee count, and stack detail comes from active opportunity records. When you're qualifying a new account, compare against these — if it looks like Greenshield or ANICO, you're in the sweet spot.
+  </div>
+
+  <div class="evidence">
+    <div class="evidence-head">
+      <span class="evidence-name">American National Insurance Company (ANICO)</span>
+      <span class="evidence-meta">$120,000 · Proposal · Direct</span>
+    </div>
+    <dl class="evidence-grid">
+      <dt>Size</dt><dd><strong>~4,000 employees</strong> · ~900 daily Citrix users (peak)</dd>
+      <dt>Stack</dt><dd>Citrix XenApp/XenDesktop, Azure Virtual Desktop, Windows 365, ConfigMgr/SCCM, Microsoft Intune, Ivanti Workspace Control (RES), Nerdio AVD, FSLogix</dd>
+      <dt>Trigger</dt><dd>Citrix XenApp exit + Ivanti Workspace Control EOL Dec 2026 + AVD migration in flight</dd>
+      <dt>Buyers</dt><dd>Joe Richardson (champion); Douglas VanApeldoorn, Keith Sappington, Michelle Painter (technical evaluators); James (Joe's boss, exec sponsor)</dd>
+      <dt>Process</dt><dd>Architecture Review Board (ARB) approval required before POC. Risk Management review. Tiered pricing on 4,000-user count.</dd>
+    </dl>
+  </div>
+
+  <div class="evidence">
+    <div class="evidence-head">
+      <span class="evidence-name">Greenshield (Canada)</span>
+      <span class="evidence-meta">~$100,000 · Proposal · Existing Recast customer (RCT) expansion</span>
+    </div>
+    <dl class="evidence-grid">
+      <dt>Size</dt><dd><strong>~2,000–2,200 employees</strong> · dual-device users in call center</dd>
+      <dt>Stack</dt><dd>ConfigMgr/SCCM, Microsoft Intune, Citrix, Azure Virtual Desktop, Jamf (macOS), Right Click Tools (existing Recast)</dd>
+      <dt>Trigger</dt><dd>Directive to migrate SCCM → Intune (scope expanded from patching to all app delivery). Citrix exit over next 1–2 years. Previous SCCM admin retired; capacity gap.</dd>
+      <dt>Buyers</dt><dd>Gerard MacLellan (IT Leadership, champion); Matias Adan (Endpoint/App Deployment); Scott Stephens; Mateus (AVD)</dd>
+      <dt>Process</dt><dd>Third-Party Risk Management (TPRM) Risk Assessment → Due Diligence (if Tier 1/2/Critical) → MSA. Multi-year contract structure with Year 1 lower / ramp in later years.</dd>
+      <dt>Partner</dt><dd>System Center Dudes (Benoit Lecours) — implementation partner involved</dd>
+    </dl>
+  </div>
+
+  <div class="evidence">
+    <div class="evidence-head">
+      <span class="evidence-name">Insight Enterprises (MSP/SI Partner)</span>
+      <span class="evidence-meta">$600,000 Premier · Qualified · Partner-led</span>
+    </div>
+    <dl class="evidence-grid">
+      <dt>Size</dt><dd><strong>Global SI</strong> · ~300,000 endpoints under managed services across their customers</dd>
+      <dt>Use case</dt><dd>Managed Endpoint 2.0 service launch — Application Workspace as foundational capability for third-party app management across customer environments</dd>
+      <dt>Trigger</dt><dd>Insight redesigning managed endpoint GTM with outcome-driven positioning. App management identified as top customer demand. Existing tools (Adaptiva) not differentiating.</dd>
+      <dt>Buyers</dt><dd>Adam Duffy (Services Product Manager, initiator); Anna Donnelly (Services Product Strategy); Joe Flynn (Modern Workplace Director, exec sponsor); Chris Hoffman (Manager, Managed Endpoint Group); Keith Boesel (Solutions Architect, Devices CoE); John "Murphy" Murphy (COE Architect); Don Sorcinelli (Managed Endpoint Engineer); Eric Moore (Technical Delivery Manager)</dd>
+      <dt>Process</dt><dd>Architecture Review Board approval required before POC. Reduced minimum from $1M to $600K annual; 3-year commitment. Tiered licensing 100K–250K user bracket.</dd>
+    </dl>
+  </div>
+
+  <div class="evidence">
+    <div class="evidence-head">
+      <span class="evidence-name">Microsoft Corporation (OEM)</span>
+      <span class="evidence-meta">$1,596,000 · Closed · OEM Tier 2 (1M–3M devices)</span>
+    </div>
+    <dl class="evidence-grid">
+      <dt>Use case</dt><dd>Enterprise App Management (EAM) catalog OEM — subset of Setup Store apps integrated into Intune</dd>
+      <dt>Buyers</dt><dd>Jason Roszak (VP PM, Microsoft Intune); Lior Bela (Business Director, Intune); Chris Weinstein (BD/Legal); Jack Beardsley (BD/Intune); Nicole Zhao (Windows Apps/EAM Catalog PM)</dd>
+      <dt>Status</dt><dd>3-year renewal extended to ~April 1, 2029 (signed Dec 22, 2025). Tier-based fees begin after 2nd anniversary of GA.</dd>
+      <dt>Note</dt><dd>OEM motion is structurally different from direct sales — listed here for buyer-role and deal-size reference only, not as a repeatable ICP example.</dd>
+    </dl>
+  </div>
+
+  <div class="evidence">
+    <div class="evidence-head">
+      <span class="evidence-name">Flexera (OEM)</span>
+      <span class="evidence-meta">~$200K/year royalty · Closed · OEM royalty model</span>
+    </div>
+    <dl class="evidence-grid">
+      <dt>Use case</dt><dd>Liquit/Recast product licenses embedded in Flexera's AdminStudio and Software Vulnerability Manager — royalty-based OEM (40% Tier 1, 35% Tier 2; $50K floor)</dd>
+      <dt>Lifetime</dt><dd>$5.99M revenue · $1.71M royalty · 480 transactions across 7 years (2019–2025). Peak was $467K royalty in 2022.</dd>
+      <dt>Note</dt><dd>Mature OEM relationship. 2025 revenue declined 20.7% YoY — listed for reference; not a repeatable direct-sales motion.</dd>
+    </dl>
+  </div>
+
+  <h2 class="section">What the pattern tells us</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Direct mid-market ACV</div>
+      <div class="card-body">Greenshield + ANICO both land in the <span class="num">$100K–$120K</span> band. This is the realistic ACV target for direct upper-mid-market deals at 2,000–4,000 employees.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Trigger events repeat</div>
+      <div class="card-body">Both direct deals have the same trigger pattern: <strong>Citrix exit + AVD migration + SCCM-to-Intune transition</strong>. This is the highest-converting qualifying signal we have.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">ARB / TPRM gates are real</div>
+      <div class="card-body">Both deals required formal Architecture Review Board or Third-Party Risk Management review before POC. Build this into cycle-time expectations — it adds 4–8 weeks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIER MATRIX ============ -->
+<section class="panel" id="panel-tier">
+  <h1 class="doc-h1">Tier matrix</h1>
+  <p class="doc-subtitle">Five-tier segmentation by employee count, with fit, motion, and prospecting strategy.</p>
+
+  <table class="t">
+    <thead>
+      <tr>
+        <th style="width:14%;">Tier</th>
+        <th style="width:13%;">Employees</th>
+        <th style="width:11%;">Fit</th>
+        <th style="width:34%;">Why</th>
+        <th style="width:28%;">Motion · ACV reference</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="strong">SMB</td>
+        <td class="mono">&lt; 1,000</td>
+        <td><span class="tag tag-bad">Not a fit</span></td>
+        <td>IT teams of 1–5, often generalists. Single management platform (typically Intune alone). Application portfolios small enough to handle manually. AW is over-engineered for their scale. <em class="muted">Validated by GetRubix sales call: "not ideal for small businesses (&lt;250–500 employees) unless MSP multi-tenant."</em></td>
+        <td>Do not prospect. Refer to MSP partners running AW on their behalf.</td>
+      </tr>
+      <tr>
+        <td class="strong">Lower mid-market</td>
+        <td class="mono">1,000 – 2,500</td>
+        <td><span class="tag tag-warn">Early fit</span></td>
+        <td>IT team of 8–20. One or two packaging engineers wearing multiple hats. Multi-platform pain emerging. Often ConfigMgr + Intune co-management with VDI or AVD. <em class="muted">Greenshield (~2,000) sits here — closed-won pattern confirmed.</em></td>
+        <td>Mid-market motion. 30–90 day cycles, ACV <span class="num">$50K–$110K</span>.</td>
+      </tr>
+      <tr class="row-highlight">
+        <td class="strong blue">Upper mid-market</td>
+        <td class="mono"><strong>2,500 – 10,000</strong></td>
+        <td><span class="tag tag-good">Sweet spot</span></td>
+        <td><strong>Bread and butter — confirmed by joint GTM agreement with Nerdio (April 2026) targeting this exact band.</strong> IT team of 25–100 with a real packaging function (2–5 dedicated engineers). Genuinely multi-platform: Intune + ConfigMgr + Citrix or AVD + macOS. Single Director of Endpoint owns end-to-end. <em class="muted">ANICO (~4,000) sits here.</em></td>
+        <td><strong>Standard mid-market motion.</strong> 60–120 day cycles, ACV <span class="num">$100K–$200K</span>. Outbound to Director / Sr Director of Endpoint. 4–7 person committee.</td>
+      </tr>
+      <tr>
+        <td class="strong">Large enterprise</td>
+        <td class="mono">10,000 – 50,000</td>
+        <td><span class="tag tag-warn">Strategic</span></td>
+        <td><strong>Real value, harder sale.</strong> IT teams split: separate packaging, delivery, identity, security, compliance functions reporting through different VPs. Consolidation pitch requires higher-level conversations. 8–12 person committee, formal procurement.</td>
+        <td><strong>Enterprise motion.</strong> 6–12 month cycles, ACV <span class="num">$200K–$600K+</span>. Partner referrals (Nerdio, Insight, System Center Dudes) shorten the cycle materially.</td>
+      </tr>
+      <tr>
+        <td class="strong">Global enterprise</td>
+        <td class="mono">50,000+</td>
+        <td><span class="tag tag-warn">Landmark</span></td>
+        <td>Trophy logos (Citibank, McKinsey, U.S. Air Force already use Recast). Massive deal value when they land. Politics extreme: multi-region, custom integrations, dedicated procurement and security teams. Incumbent tooling (Ivanti, Flexera, ServiceNow) entrenched.</td>
+        <td><strong>Strategic accounts motion.</strong> 12–24 month cycles, ACV <span class="num">$500K–$2M+</span>. Reference selling. <strong>Do not outbound prospect cold.</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">Why the upper mid-market is the sweet spot</h2>
+  <div class="grid-3">
+    <div class="card blue-accent">
+      <div class="card-title">Real complexity</div>
+      <div class="card-body">3+ delivery platforms (Intune + ConfigMgr + Citrix or AVD, often plus macOS via Jamf). Multi-platform packaging duplication is daily operational reality. Confirmed in both Greenshield and ANICO deals.</div>
+    </div>
+    <div class="card blue-accent">
+      <div class="card-title">Single owner</div>
+      <div class="card-body">Endpoint management still rolls up to one person — typically Director or Sr Director of Endpoint Management. They feel the duplication directly and can champion the fix unilaterally. Joe Richardson at ANICO; Gerard MacLellan at Greenshield.</div>
+    </div>
+    <div class="card blue-accent">
+      <div class="card-title">Decisive procurement</div>
+      <div class="card-body">Buying committees of 4–7, not 12. ARB/TPRM gates exist but are navigable. ACVs of <span class="num">$100K–$200K</span> sit at VP-level approval thresholds without full enterprise procurement.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    The combination of real complexity + single owner + decisive procurement does not exist below 2,500 employees (no real problem) or above 10,000 (no single owner). This is the band Recast's GTM with Nerdio is explicitly targeting.
+  </div>
+</section>
+
+<!-- ============ QUALIFYING SIGNALS ============ -->
+<section class="panel" id="panel-qualifying">
+  <h1 class="doc-h1">Qualifying signals</h1>
+  <p class="doc-subtitle">Pattern-matched against active Recast deals. Three or more left-column signals = strong fit. Multiple right-column signals = different motion or different vendor.</p>
+
+  <table class="t">
+    <thead>
+      <tr>
+        <th style="width:50%;">Signal this is a fit</th>
+        <th style="width:50%;">Signal to disqualify or deprioritize</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag tag-good" style="margin-right:8px;">FIT</span>Active Citrix exit or contract concern <em class="muted">(both ANICO and Greenshield)</em></td>
+        <td><span class="tag tag-bad" style="margin-right:8px;">SKIP</span>Single-platform Intune-only shop with under 1,000 endpoints</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good" style="margin-right:8px;">FIT</span>Active or planned AVD / W365 / Cloud PC migration <em class="muted">(both ANICO and Greenshield)</em></td>
+        <td><span class="tag tag-bad" style="margin-right:8px;">SKIP</span>No virtual desktop infrastructure, single OS environment</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good" style="margin-right:8px;">FIT</span>Running ConfigMgr/SCCM and Intune in co-management today</td>
+        <td><span class="tag tag-bad" style="margin-right:8px;">SKIP</span>No one on the team owns packaging as a primary responsibility</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good" style="margin-right:8px;">FIT</span>Ivanti Workspace Control (RES) end-of-life forcing decision <em class="muted">(ANICO trigger)</em></td>
+        <td><span class="tag tag-bad" style="margin-right:8px;">SKIP</span>No platform changes planned, infrastructure is static</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good" style="margin-right:8px;">FIT</span>SCCM-to-Intune migration directive expanding from patching to apps <em class="muted">(Greenshield trigger)</em></td>
+        <td><span class="tag tag-bad" style="margin-right:8px;">SKIP</span>No formal compliance framework, no audit pressure</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good" style="margin-right:8px;">FIT</span>Has macOS managed by Jamf (15%+ of fleet)</td>
+        <td><span class="tag tag-bad" style="margin-right:8px;">SKIP</span>Pure Windows shop with under 200 macOS devices, no plans to grow</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good" style="margin-right:8px;">FIT</span>Director or Sr Director of Endpoint Management exists as a single role</td>
+        <td><span class="tag tag-bad" style="margin-right:8px;">SKIP</span>Endpoint work split across 3+ separate VP-level orgs (use enterprise motion instead)</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good" style="margin-right:8px;">FIT</span>Existing Recast customer (Right Click Tools) — expansion path <em class="muted">(Greenshield was RCT customer first)</em></td>
+        <td><span class="tag tag-bad" style="margin-right:8px;">SKIP</span>Stable team, predictable backlog, no operational pain surfacing</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good" style="margin-right:8px;">FIT</span>Recent packaging engineer attrition or stalled migration project <em class="muted">(Greenshield: previous SCCM admin retired)</em></td>
+        <td><span class="tag tag-bad" style="margin-right:8px;">SKIP</span>Brand-new IT leader without budget authority or roadmap</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ BUYER ROLES ============ -->
+<section class="panel" id="panel-buyers">
+  <h1 class="doc-h1">Buyer roles</h1>
+  <p class="doc-subtitle">Actual titles observed in active Application Workspace pipeline. Use to identify who you're calling, who needs to be in the room, and where each person sits in the buying process.</p>
+
+  <table class="t">
+    <thead>
+      <tr>
+        <th style="width:18%;">Role</th>
+        <th style="width:14%;">Buying role</th>
+        <th style="width:34%;">What they care about</th>
+        <th style="width:34%;">Real examples from pipeline</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-highlight">
+        <td class="strong blue">Director / Sr Director of Endpoint Management <em class="muted">(or IT Leadership)</em></td>
+        <td><span class="tag tag-blue">Champion</span></td>
+        <td>Owns endpoint end-to-end. Feels packaging duplication daily. Has discretionary authority for departmental tooling. Wants to recover team capacity for strategic work (AVD migration, AI tooling).</td>
+        <td><strong>Joe Richardson</strong> (ANICO); <strong>Gerard MacLellan</strong> (Greenshield IT Leadership)</td>
+      </tr>
+      <tr>
+        <td class="strong">Endpoint / App Deployment Engineer <em class="muted">(packaging lead)</em></td>
+        <td><span class="tag tag-neutral">Technical Evaluator</span></td>
+        <td>Does the packaging work today. Evaluates whether AW actually saves them time. Tests Setup Store, custom packaging workflow, integration with existing tools. Their thumbs-up is required.</td>
+        <td><strong>Matias Adan</strong> (Greenshield); <strong>Don Sorcinelli</strong> (Insight Managed Endpoint Engineer)</td>
+      </tr>
+      <tr>
+        <td class="strong">Solutions Architect / COE Architect</td>
+        <td><span class="tag tag-neutral">Technical Evaluator</span></td>
+        <td>Architecture fit. Integration with existing stack. Security model. Scaling considerations. Often defends incumbent tools — needs to be convinced AW solves a real problem theirs doesn't.</td>
+        <td><strong>Keith Boesel</strong> (Insight Solutions Architect, Devices CoE); <strong>John "Murphy" Murphy</strong> (Insight COE Architect); <strong>Keith Sappington</strong> (ANICO)</td>
+      </tr>
+      <tr>
+        <td class="strong">Technical Delivery Manager / Service Delivery Manager</td>
+        <td><span class="tag tag-neutral">Technical Evaluator</span></td>
+        <td>Delivery operations. SLAs. Customer-facing operational impact. Particularly important in MSP/SI partner deals where AW affects how they serve customers.</td>
+        <td><strong>Eric Moore</strong> (Insight Technical Delivery Manager)</td>
+      </tr>
+      <tr>
+        <td class="strong">VP / Director of IT Infrastructure <em class="muted">(or Modern Workplace)</em></td>
+        <td><span class="tag tag-blue">Economic Buyer</span></td>
+        <td>Approves the spend. Cares about strategic direction (AI readiness, migration risk, talent retention) more than feature parity. Often the "reset" voice in late-stage deals.</td>
+        <td><strong>James</strong> (Joe's boss at ANICO); <strong>Joe Flynn</strong> (Insight Modern Workplace Director)</td>
+      </tr>
+      <tr>
+        <td class="strong">Services Product Manager / Strategy</td>
+        <td><span class="tag tag-blue">Champion (partner deals)</span></td>
+        <td>In MSP/SI partnerships, this is the person designing the offering AW will be embedded into. Cares about service economics, customer demand signals, competitive differentiation.</td>
+        <td><strong>Adam Duffy, Anna Donnelly</strong> (Insight Services Product Managers)</td>
+      </tr>
+      <tr>
+        <td class="strong">Manager, Managed Endpoint Group</td>
+        <td><span class="tag tag-neutral">Influencer</span></td>
+        <td>Manages the engineers who'll use the platform daily. Strong opinion on whether the platform actually fits their team's workflow.</td>
+        <td><strong>Chris Hoffman</strong> (Insight Manager, Managed Endpoint Group, manages Don and Eric)</td>
+      </tr>
+      <tr>
+        <td class="strong">Procurement / TPRM / ARB Gatekeeper</td>
+        <td><span class="tag tag-neutral">Process Gate</span></td>
+        <td>Not a champion or blocker — they enforce process. Architecture Review Board, Third-Party Risk Management, security questionnaire. Build their timeline into deal cycle expectations.</td>
+        <td>ANICO ARB process; Greenshield TPRM (Tier 1/2/Critical assessment)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">Stakeholder count by tier</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Lower / Upper mid-market</div>
+      <div class="card-body">4–7 stakeholders typical. ANICO had 7 named; Greenshield had 4 plus implementation partner. One Director-level champion drives the deal.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Large enterprise</div>
+      <div class="card-body">8–12 stakeholders. Insight had 8 named contacts on the POC alone (across product, services, architecture, engineering). Multi-thread from week one.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Global enterprise / OEM</div>
+      <div class="card-body">12+ stakeholders. Microsoft had 5 named senior contacts plus their procurement and legal teams. Executive sponsor on Recast side is required.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SALES MOTION ============ -->
+<section class="panel" id="panel-motion">
+  <h1 class="doc-h1">Sales motion</h1>
+  <p class="doc-subtitle">Cycle length, deal size, and prospecting difficulty by tier. ACV ranges grounded in active pipeline where data exists.</p>
+
+  <table class="t">
+    <thead>
+      <tr>
+        <th style="width:22%;">Tier</th>
+        <th style="width:13%;">Cycle</th>
+        <th style="width:16%;">ACV range</th>
+        <th style="width:10%;">Touches</th>
+        <th>Prospecting difficulty</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="strong">Lower mid-market</td>
+        <td class="mono">30–90 days</td>
+        <td class="mono">$50K–$110K</td>
+        <td class="mono">5–10</td>
+        <td>Low to moderate. Cold email + LinkedIn outbound works. Single-threaded. <em class="muted">Greenshield (RCT expansion) example.</em></td>
+      </tr>
+      <tr class="row-highlight">
+        <td class="strong blue">Upper mid-market <em class="muted">(sweet spot)</em></td>
+        <td class="mono">60–120 days</td>
+        <td class="mono">$100K–$200K</td>
+        <td class="mono">10–15</td>
+        <td>Moderate. Targeted outbound to Director / Sr Director Endpoint. 4–7 stakeholders. <em class="muted">ANICO ($120K) example.</em></td>
+      </tr>
+      <tr>
+        <td class="strong">Large enterprise</td>
+        <td class="mono">6–12 months</td>
+        <td class="mono">$200K–$600K</td>
+        <td class="mono">20–40</td>
+        <td>High. Multi-threaded from start. Requires partner intro, executive sponsor, or warm referral. <em class="muted">Insight Premier ($600K) example.</em></td>
+      </tr>
+      <tr>
+        <td class="strong">Global enterprise</td>
+        <td class="mono">12–24 months</td>
+        <td class="mono">$500K–$2M+</td>
+        <td class="mono">40+</td>
+        <td>Very high. Cold prospecting rarely works. Relationship-, partner-, or reference-led only. <em class="muted">Microsoft OEM ($1.6M) example — structurally different.</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <span class="label">Validate</span>Cycle ranges reflect 2026 SaaS benchmarks for B2B infrastructure software, cross-checked against observed Recast deal timing. ACV ranges include real pipeline data (Greenshield, ANICO, Insight, Microsoft) where available; lower-mid-market and global-enterprise ranges are extrapolated. Mid-market deals industry-wide are stretching closer to enterprise timelines (58% of B2B sellers report longer cycles year-over-year), so plan accordingly.
+  </div>
+</section>
+
+<!-- ============ SALES CYCLE ============ -->
+<section class="panel" id="panel-cycle">
+  <h1 class="doc-h1">Sales cycle by tier</h1>
+  <p class="doc-subtitle">Seven canonical B2B SaaS stages. Click any stage to expand timing, stakeholders, exit criteria, and common stalls. Stage timing reflects observed Recast deal flow plus 2026 category benchmarks.</p>
+
+  <div class="controls">
+    <span class="controls-label">Tier</span>
+    <div class="seg" id="cycle-seg">
+      <button class="is-active" data-tier="lower">Lower mid-market</button>
+      <button data-tier="upper">Upper mid-market</button>
+      <button data-tier="enterprise">Large enterprise</button>
+    </div>
+    <span style="margin-left: 12px; font-size: 12px; color: var(--r-ink-3);" id="cycle-summary"></span>
+  </div>
+
+  <div id="stage-list" class="stage-list"></div>
+
+  <div class="callout warn">
+    <span class="label">Note</span>Stage names map to active Recast deal flow: Discovery → Demo → Technical Eval → POC → Business Case → ARB/TPRM/Procurement → Close. The ARB/TPRM gate at upper-mid-market and enterprise is real and visible in current pipeline (ANICO ARB, Greenshield TPRM, Insight ARB).
+  </div>
+</section>
+
+<!-- ============ BUDGET AUTHORITY ============ -->
+<section class="panel" id="panel-budget">
+  <h1 class="doc-h1">Budget authority</h1>
+  <p class="doc-subtitle">Typical approval thresholds by buyer role, plus discovery questions to find the real authority at any specific account.</p>
+
+  <div class="callout warn">
+    <span class="label">Honest framing</span>Approval thresholds are company-specific and vary widely by company size, industry, geography, and internal policy. The ranges below reflect typical patterns from publicly available approval matrix templates and B2B SaaS procurement research — not Recast-validated benchmarks. Use as a starting framework; validate per account during discovery.
+  </div>
+
+  <h2 class="section">Approval threshold framework — by buyer role</h2>
+  <table class="t">
+    <thead>
+      <tr>
+        <th style="width:20%;">Buyer role</th>
+        <th style="width:14%;">Solo authority</th>
+        <th style="width:33%;">Can do without escalation</th>
+        <th style="width:33%;">Triggers next level up</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="strong">System Admin / IC Engineer</td>
+        <td class="mono">&lt; $5K</td>
+        <td>Approved tools on the pre-vetted list. Personal productivity software, individual licenses. Often via corp card with category restrictions.</td>
+        <td>Anything not on the pre-vetted list. Anything requiring corporate-system integration. Anything above personal-card limit.</td>
+      </tr>
+      <tr>
+        <td class="strong">Manager / Team Lead</td>
+        <td class="mono">$5K – $25K</td>
+        <td>Team-level tools, point solutions, departmental software. Vendor-of-record renewals at flat or negative growth.</td>
+        <td>New vendor introduction. Anything requiring security review. Anything that touches multiple teams.</td>
+      </tr>
+      <tr class="row-highlight">
+        <td class="strong blue">Director / Sr Director <em class="muted">(typical AW champion)</em></td>
+        <td class="mono">$25K – $100K</td>
+        <td>Departmental software platforms. Tools serving their function (endpoint management, identity, security). Vendor consolidation projects within their org.</td>
+        <td>Cross-functional impact (security, finance, legal). Above their discretionary envelope. Procurement / legal review required.</td>
+      </tr>
+      <tr>
+        <td class="strong">VP / Sr VP of IT</td>
+        <td class="mono">$100K – $500K</td>
+        <td>Departmental platform commitments. Multi-year contracts within their domain. Strategic vendor selections. Org-wide tool standardization.</td>
+        <td>Anything requiring CIO sign-off or board visibility. Security risk profile. Multi-year financial commitment over discretionary thresholds.</td>
+      </tr>
+      <tr>
+        <td class="strong">CIO / CTO</td>
+        <td class="mono">$500K – $2M+</td>
+        <td>Enterprise platform decisions. Multi-year strategic vendor commitments. Org-wide consolidation initiatives.</td>
+        <td>CapEx thresholds vary; large enterprises often require CFO co-approval above $1M, board approval above $5M–$10M.</td>
+      </tr>
+      <tr>
+        <td class="strong">CFO / Board</td>
+        <td class="mono">$2M+ <em class="muted">(varies)</em></td>
+        <td>Major strategic IT investments. CapEx decisions affecting financial reporting. Multi-year commitments extending beyond standard budget cycles.</td>
+        <td>Material deals are board-level by policy. SOX-regulated companies have documented signing authority matrices.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">Discovery questions to surface real authority</h2>
+  <div class="qa-row">
+    <div class="q">"What's the largest software purchase you've personally signed off on in the last 12 months without escalating?"</div>
+    <div class="why">Their actual discretionary authority. Far more reliable than asking what they "can" approve.</div>
+  </div>
+  <div class="qa-row">
+    <div class="q">"Walk me through the last vendor your team brought in. Who needed to sign off, and how long did it take?"</div>
+    <div class="why">The real procurement workflow at their company, including stakeholders they didn't initially mention.</div>
+  </div>
+  <div class="qa-row">
+    <div class="q">"At what dollar amount does this need to go to procurement / legal / security review?"</div>
+    <div class="why">Hard escalation thresholds. Different from approval authority — these are gates, not decisions.</div>
+  </div>
+  <div class="qa-row">
+    <div class="q">"Do you have an Architecture Review Board or TPRM process? When does it kick in?"</div>
+    <div class="why">Both ANICO and Greenshield required formal review before POC. Surface this early — it adds 4–8 weeks to cycle time.</div>
+  </div>
+  <div class="qa-row">
+    <div class="q">"If we landed at $X annually, who else would need to be in the room before this gets signed?"</div>
+    <div class="why">Full buying committee. Surfaces stakeholders the rep hasn't met yet.</div>
+  </div>
+  <div class="qa-row">
+    <div class="q">"Is this in your current budget cycle, or would it need to go through next year's planning?"</div>
+    <div class="why">In-cycle deals close faster. Budget creation is much slower. <em>Greenshield explicitly stated "not currently budgeted for this fiscal year" — Recast offered phased Year 1 / ramp pricing.</em></div>
+  </div>
+
+  <h2 class="section">AW deal — escalation pattern observed in pipeline</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Below ~$50K</div>
+      <div class="card-body">Director of Endpoint Management can typically sign solo, particularly if budget is already allocated for endpoint tools. Procurement notification but not a gate.</div>
+    </div>
+    <div class="card blue-accent">
+      <div class="card-title">$100K – $200K <em class="muted">(typical AW)</em></div>
+      <div class="card-body">Director champions; VP IT or CIO co-signs. Procurement, security review, and ARB/TPRM gate are common. <em class="muted">ANICO ($120K) and Greenshield (~$110K) both followed this pattern.</em></div>
+    </div>
+    <div class="card">
+      <div class="card-title">$500K+</div>
+      <div class="card-body">CIO/exec sponsorship required. Formal procurement (RFP or comparative eval). Multi-year commitment structure. <em class="muted">Insight $600K Premier — Joe Flynn was the final decision-maker at that level.</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERTICALS ============ -->
+<section class="panel" id="panel-verticals">
+  <h1 class="doc-h1">Verticals</h1>
+  <p class="doc-subtitle">High-fit industries within the sweet spot, paired with existing Recast customer logos. Verify win rate by vertical against CRM before final pursue priority.</p>
+
+  <table class="t">
+    <thead>
+      <tr>
+        <th style="width:20%;">Vertical</th>
+        <th style="width:42%;">Why it fits</th>
+        <th style="width:38%;">Existing Recast proof</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-highlight">
+        <td class="strong blue">Financial Services <em class="muted">(insurance)</em></td>
+        <td>Heavily regulated, audit-driven, often co-management (ConfigMgr + Intune), Citrix-heavy in trading and policy admin. <strong>Confirmed as a Nerdio joint roundtable target (April 29, 2026).</strong> Active deal: ANICO (insurance, Citrix exit + Ivanti EOL).</td>
+        <td><em>American National Insurance (active), Citibank, American Express, Fifth Third Bank, Edward Jones, T. Rowe Price.</em></td>
+      </tr>
+      <tr class="row-highlight">
+        <td class="strong blue">Healthcare</td>
+        <td>Citrix-heavy (clinical workstations), strict HIPAA + audit cycles, multi-site with shared workstations. Citrix renewal pain acute (~250% increases reported). <strong>Confirmed as a Nerdio joint roundtable target (May 13, 2026).</strong></td>
+        <td><em>Johns Hopkins, Intermountain Health, Texas Children's, St. Jude, Humana, Sanford Health.</em></td>
+      </tr>
+      <tr>
+        <td class="strong">Insurance / Benefits</td>
+        <td>Regulated, multi-platform (often Citrix + AVD), policy administration apps require careful migration. Active deal: Greenshield (Canadian insurance/benefits).</td>
+        <td><em>Greenshield (active), American National Insurance (active).</em></td>
+      </tr>
+      <tr>
+        <td class="strong">Manufacturing &amp; Tech</td>
+        <td>Engineering workstations require specialized custom apps. Mix of Windows and macOS. Multi-site with shop-floor terminals + corporate desktops.</td>
+        <td><em>Micron, Keysight, Lam Research, Stryker, Garmin, Crestron, Dexcom.</em></td>
+      </tr>
+      <tr>
+        <td class="strong">Defense &amp; Government</td>
+        <td>Compliance-mandated patch windows, SOC 2 / FedRAMP frameworks, multi-tenant across agencies. <em class="muted">Excluded from Nerdio joint roundtable targeting per April 2026 alignment.</em></td>
+        <td><em>Northrop Grumman, Raytheon, General Dynamics, FEMA, U.S. Air Force.</em></td>
+      </tr>
+      <tr>
+        <td class="strong">MSP / Multi-Tenant</td>
+        <td>Managed services providers operating multiple customer environments. Multi-tenant architecture is the value prop. Small-business customers reachable via this path.</td>
+        <td><em>Insight Enterprises (Premier partner, active), System Center Dudes (implementation partner), Elantis, GetRubix.</em></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+
+<!-- ===== Footer ===== -->
+<div class="footer">
+  <span>Sales Enablement / Application Workspace / ICP &amp; Sales Motion</span>
+  <span>Owner: RevOps · Last updated 2026-Q2</span>
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('is-active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      document.getElementById('panel-' + tab.dataset.panel).classList.add('is-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Sales cycle data — grounded in observed Recast deal flow
+  const CYCLE = {
+    lower: {
+      label: 'Lower mid-market · 1,000–2,500 employees · 30–90 days total',
+      stages: [
+        { name: 'Initial outreach & discovery', duration: '1–2 weeks',
+          activities: 'Cold outreach (email + LinkedIn) or warm intro from existing Recast contact (e.g., RCT customer expansion). 30-min discovery call. Surface multi-platform pain, packaging team size, current tooling, upcoming projects.',
+          who: 'AE + Director or Manager of Endpoint',
+          exit: 'Confirmed pain + budget authority + 30-min slot for demo.',
+          stalls: 'No clear pain identified, or champion does not have authority over endpoint tooling decisions.' },
+        { name: 'First call / demo', duration: '1 week',
+          activities: 'Live product demo focused on the 1–2 specific pain points. Show Setup Store + Admin Console. Tailored to their stack.',
+          who: 'AE + champion (single-threaded common at this tier)',
+          exit: 'Champion sees clear value, asks "what would this cost" or "can I see a deeper dive."',
+          stalls: 'Demo too generic, no clear next step, or champion goes dark after the call.' },
+        { name: 'Technical evaluation', duration: '1–2 weeks',
+          activities: 'Deeper technical session. Architecture review. Integration questions (Intune connector, ConfigMgr integration). Optional sandbox access.',
+          who: 'AE + SE + champion + 1 technical evaluator',
+          exit: 'Technical evaluator confirms fit. No deal-blocking gaps identified.',
+          stalls: 'Integration concern (specific connector unavailable), or evaluator brings up unmet requirement.' },
+        { name: 'POC (often skipped or compressed)', duration: '2–4 weeks if pursued',
+          activities: 'Limited-scope POC: package 5–10 representative apps, deploy to test ring of 50–100 endpoints. Often skipped in favor of sandbox + reference call.',
+          who: 'AE + SE + champion + 1–2 engineers',
+          exit: 'POC success criteria met (faster packaging, clean delivery, audit visibility).',
+          stalls: 'POC scope creeps, internal resources unavailable, or POC reveals integration gap.' },
+        { name: 'Business case', duration: '1 week',
+          activities: 'Build the business case with the champion. Quantify packaging time recovered, helpdesk deflection, upcoming migration savings. 1–2 page summary, not formal ROI deck.',
+          who: 'AE + champion (sometimes Director sponsor)',
+          exit: 'Champion has a defensible internal narrative for the spend.',
+          stalls: 'Numbers not credible, champion cannot articulate value to their boss, competing priorities.' },
+        { name: 'Procurement & legal', duration: '1–2 weeks',
+          activities: 'Standard MSA review. Light security questionnaire (SOC 2 attestation usually sufficient). Order form negotiation. Often falls under VP-level signing authority without CIO involvement.',
+          who: 'AE + champion + procurement contact',
+          exit: 'Order form signed.',
+          stalls: 'Legal redlines, payment terms negotiation, budget cycle timing.' },
+        { name: 'Close & onboarding handoff', duration: '1 week',
+          activities: 'Order form executed. CSM kickoff scheduled. Handoff from sales to CS. Begin 4–6 week implementation timeline.',
+          who: 'AE + CSM',
+          exit: 'Closed-won. CSM owns the customer.',
+          stalls: 'Implementation team capacity, or misalignment between sales-promised scope and actual onboarding.' }
+      ]
+    },
+    upper: {
+      label: 'Upper mid-market · 2,500–10,000 employees · 60–120 days total · ANICO / Greenshield pattern',
+      stages: [
+        { name: 'Initial outreach & discovery', duration: '2–3 weeks',
+          activities: 'Targeted outbound (email, LinkedIn, sometimes warm partner intro from System Center Dudes / Nerdio / Insight). Two discovery calls: first to qualify, second to map their stack and surface pain. Often includes a short technical conversation. Discovery surfaces specific triggers — Citrix exit, Ivanti EOL, AVD migration, SCCM-to-Intune directive.',
+          who: 'AE + Director or Sr Director of Endpoint Management (e.g., Joe Richardson at ANICO, Gerard MacLellan at Greenshield)',
+          exit: 'Confirmed pain + champion identified + commitment to demo with broader team.',
+          stalls: 'Champion qualifies the deal solo without bringing in their team, leaving AE single-threaded. Champion misframes AW as a "Citrix replacement" — must reset positioning early.' },
+        { name: 'First call / demo', duration: '2 weeks',
+          activities: 'Multi-stakeholder demo. Walk the architecture diagram. Click through Setup Store, Admin Console, User Experience. Reference their actual stack. Pre-share recordings/materials when champion is dragging additional stakeholders in late (lesson from ANICO with James).',
+          who: 'AE + SE + champion + 2–3 team members (packaging engineer, architect, possibly identity lead)',
+          exit: 'Champion + team see a clear path to value. Multi-threading begins (3+ stakeholders).',
+          stalls: 'Demo runs too long without depth, or only the champion attends and team buy-in fails. Late-arriving stakeholder misunderstands product positioning (recurring pattern).' },
+        { name: 'Technical evaluation', duration: '2–4 weeks',
+          activities: 'Deep technical sessions (often 2–3 calls). Architecture review with their security team. Sandbox provisioning. Detailed integration mapping (Intune, ConfigMgr, Citrix, AVD, Jamf). Security questionnaire begins in parallel.',
+          who: 'AE + SE + champion + 2–4 technical evaluators (architects, packaging engineers, identity leads)',
+          exit: 'Technical evaluators confirm fit. Security review on track. No deal-blocking architecture concerns.',
+          stalls: 'Security questionnaire takes longer than expected (most common stall point). Adjacent stakeholder raises new concerns. Database/server permissions block POC infrastructure setup.' },
+        { name: 'POC', duration: '4–6 weeks',
+          activities: 'Structured POC with defined success criteria. Package 15–30 apps including 1–2 custom apps. Deploy to a pilot ring (50–500 endpoints). Validate Setup Store inheritance, custom app workflow, identity-based delivery. Five-session structure: Kickoff, Check-Ins 1-3, Out Brief.',
+          who: 'AE + SE + CSM + champion + 3–5 internal engineers',
+          exit: 'POC success criteria met. Champion + technical evaluators recommend moving forward. POC report shared internally.',
+          stalls: 'Scope expansion (champion adds requirements mid-POC). Internal resource constraints. Custom app packaging snag.' },
+        { name: 'Business case', duration: '2 weeks',
+          activities: 'Formal business case document. Side-by-side cost comparison (status quo vs AW). Quantify packaging recovery, ticket deflection, migration savings, audit prep. Often presented to VP IT or CIO.',
+          who: 'AE + champion + finance partner (sometimes CFO contact)',
+          exit: 'Business case approved by VP/CIO. Procurement engagement triggered.',
+          stalls: 'CFO scrutiny on ROI assumptions. Champion lacks needed inputs. Competing budget priorities. Year-1 budget not allocated → multi-year ramp structure required (Greenshield pattern).' },
+        { name: 'ARB / TPRM / Procurement & Legal', duration: '4–8 weeks',
+          activities: 'Architecture Review Board (ANICO pattern) or Third-Party Risk Management (Greenshield pattern). Formal procurement process. MSA negotiation with redlines. Security review (SOC 2 Type II + ISO 27001 docs). Order form negotiation. Multi-year vs annual commitment discussion.',
+          who: 'AE + champion + procurement + legal + security + ARB/TPRM team',
+          exit: 'ARB approval received. Contract signed. Order form executed.',
+          stalls: 'ARB documentation requirements take time to compile (typical: several weeks just for ARB). Risk Management tier classification determines contract path. Legal redlines. Budget cycle timing.' },
+        { name: 'Close & onboarding handoff', duration: '1–2 weeks',
+          activities: 'Order form executed. Detailed kickoff with CSM and implementation team. 4–6 week implementation begins. Success plan documented.',
+          who: 'AE + CSM + implementation team',
+          exit: 'Closed-won. Implementation kickoff scheduled. CSM owns the relationship.',
+          stalls: 'Implementation timeline misalignment with customer expectations. Resource handoff gaps between sales and CS.' }
+      ]
+    },
+    enterprise: {
+      label: 'Large enterprise · 10,000–50,000 employees · 6–12 months total · Insight pattern',
+      stages: [
+        { name: 'Initial outreach & discovery', duration: '4–8 weeks',
+          activities: 'Account-based outreach. Often partner-anchored (Nerdio, System Center Dudes) or executive-relationship-anchored. Multiple discovery calls across functions. Stakeholder mapping critical — 8–12 people involved. Executive briefing (CIO or VP IT) often early.',
+          who: 'AE + multiple stakeholders across packaging, delivery, identity, security (e.g., at Insight: Adam Duffy, Anna Donnelly, Keith Boesel, Joe Flynn, Chris Hoffman, Murphy, Don Sorcinelli, Eric Moore)',
+          exit: 'Multi-threaded relationship across packaging, identity, security. Executive sponsor identified. Confirmed strategic initiative this maps to.',
+          stalls: 'Single-threaded champion who cannot navigate internal politics. Misalignment on which org owns the decision. Executive sponsor disengages.' },
+        { name: 'First call / demo', duration: '3–4 weeks',
+          activities: 'Tailored executive briefing for VP/CIO. Separate technical demo for engineering teams. Architecture deep-dive. Reference customer call from similar-size enterprise often required. Live unscripted demo (Insight pattern: VM bootstrap to ready in 3 minutes).',
+          who: 'AE + SE + 5–8 stakeholders (often 2 separate sessions)',
+          exit: 'Multiple stakeholders agree to formal evaluation. Executive sponsorship confirmed in writing.',
+          stalls: 'Stakeholders cannot align on whether AW is the right approach. Competing internal priorities. Existing incumbent (Adaptiva, Ivanti, Flexera) defends turf.' },
+        { name: 'Technical evaluation', duration: '6–10 weeks',
+          activities: 'Formal technical evaluation, often with documented criteria. Architecture review with enterprise architecture team. Security architecture review (separate from procurement security). Detailed integration mapping. Often a "bake-off" against incumbent.',
+          who: 'AE + SE + 6–10 evaluators across teams',
+          exit: 'Technical evaluation document scored favorably. Security architecture sign-off. No deal-blocking gaps.',
+          stalls: 'Security architecture concerns. Enterprise architecture standards mismatch. Custom integration requirements surface.' },
+        { name: 'POC', duration: '8–12 weeks',
+          activities: 'Formal POC with documented success criteria, signed POC agreement. Often spans 2–3 business units or geographies. Package 50–100 apps including multiple custom apps. Deploy to pilot ring of 1,000–3,000 endpoints. Multiple checkpoint reviews. For partner deals (Insight): POC structured as full onboarding experience treating partner as customer deployment.',
+          who: 'AE + SE + CSM + 8–15 internal engineers across multiple teams',
+          exit: 'POC success criteria met across all participating teams. Formal POC report delivered. Recommendation to procure documented.',
+          stalls: 'Scope expansion (most common — POC turns into mini-implementation). Resource constraints. Reorg mid-POC. Champion attrition.' },
+        { name: 'Business case', duration: '4–8 weeks',
+          activities: 'Formal business case with TCO, ROI, risk analysis, and 3–5 year financial model. Often requires multiple iterations. Presented to IT investment review board. Competitive comparison required.',
+          who: 'AE + champion + CIO + CFO + finance + procurement',
+          exit: 'Business case approved by CIO + CFO. Investment review board approval. Budget allocated.',
+          stalls: 'CFO requires deeper ROI scrutiny. Competing investment priorities. Budget cycle misalignment.' },
+        { name: 'ARB / Procurement & Legal', duration: '8–16 weeks',
+          activities: 'Formal Architecture Review Board (Insight pattern). Procurement: RFP or competitive evaluation, security questionnaire (often 200+ questions), DPA negotiation, MSA negotiation with extensive redlines, data residency review, audit rights, multi-year pricing structure, custom terms.',
+          who: 'AE + champion + procurement + legal + security + compliance + privacy + ARB',
+          exit: 'ARB approval. Contract executed. Master agreement signed. Order form executed.',
+          stalls: 'ARB approval timeline (cited as "several months" at Insight). Security questionnaire delays. Legal redlines. CFO sign-off cycle.' },
+        { name: 'Close & onboarding handoff', duration: '2–4 weeks',
+          activities: 'Closed-won. Formal kickoff with executive sponsors. Implementation typically phased over 3–6 months. Customer PMO often involved. Success plan with quarterly business reviews.',
+          who: "AE + CSM + implementation team + customer's PMO",
+          exit: 'Implementation kickoff complete. Phase 1 deployment scoped. CSM owns ongoing relationship.',
+          stalls: 'Implementation phase planning. Internal change management. Customer PMO process gates.' }
+      ]
+    }
+  };
+
+  function renderCycle(tier) {
+    const data = CYCLE[tier];
+    document.getElementById('cycle-summary').textContent = data.label;
+    const list = document.getElementById('stage-list');
+    list.innerHTML = data.stages.map((s, i) => `
+      <div class="stage" data-i="${i}">
+        <div class="stage-row">
+          <div class="stage-num">${String(i + 1).padStart(2, '0')}</div>
+          <div class="stage-name">${s.name}</div>
+          <div class="stage-duration">${s.duration}</div>
+          <div class="stage-toggle">+</div>
+        </div>
+        <div class="stage-detail">
+          <div class="row"><div class="key">Activities</div><div class="val">${s.activities}</div></div>
+          <div class="row"><div class="key">Who's involved</div><div class="val">${s.who}</div></div>
+          <div class="row"><div class="key">Exit criteria</div><div class="val">${s.exit}</div></div>
+          <div class="row"><div class="key">Common stalls</div><div class="val">${s.stalls}</div></div>
+        </div>
+      </div>
+    `).join('');
+    list.querySelectorAll('.stage').forEach(el => {
+      el.querySelector('.stage-row').addEventListener('click', () => {
+        el.classList.toggle('is-open');
+        el.querySelector('.stage-toggle').textContent = el.classList.contains('is-open') ? '−' : '+';
+      });
+    });
+  }
+
+  document.querySelectorAll('#cycle-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#cycle-seg button').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      renderCycle(btn.dataset.tier);
+    });
+  });
+
+  renderCycle('lower');
+</script>
+
+</body>
+</html>
